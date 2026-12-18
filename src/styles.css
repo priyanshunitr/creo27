@@ -162,3 +162,19 @@ footer{padding-left:52%;flex-wrap:wrap}footer .text-link{width:100%}
  .hero .hero-copy p{font-size:1.95vw}
  .hero .hero-copy .button{font-size:13px;padding:14px 16px}
 }
+
+header .tagline {
+  display: grid;
+  gap: 4px;
+  font-style: normal;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.tagline small {
+  font-size: clamp(9px, .8vw, 12px);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: #c7bfb3;
+}

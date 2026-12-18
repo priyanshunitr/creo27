@@ -19,3 +19,4 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Keep sections close together. Spread each turn over a long scroll distance and keep the bird moving between turns.
 - Follow a smooth S-shaped path. The bird should face its travel direction, bank into turns and show depth through moving wing folds, rotation and light.
 - Preserve rigid paper facets throughout rotations. Hinge the wings around fixed creases and project the same geometry at every angle.
+- The designathon is called Creo (CREO in the wordmark). Credit Design Tab as the host in the header and footer.
