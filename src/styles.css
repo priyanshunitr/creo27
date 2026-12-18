@@ -104,24 +104,31 @@ footer{padding-left:52%;flex-wrap:wrap}footer .text-link{width:100%}
 /* Only the folded silhouette needs clearance. The bird tracks the seam during a turn. */
 :root{--bird:min(43vw,660px,78svh);--crossing:calc(var(--bird) * .36 + 12px)}
 .crane-journey{width:var(--bird)}
-.hero{height:auto;min-height:0;padding-bottom:var(--crossing)}
-.hero-stage{height:calc(100svh - 96px);min-height:620px;max-width:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:38px;padding:35px 5% 65px 52%}
-.hero h1{font-size:min(12vw,18vh,185px);line-height:1.02}
-.hero .ideas,.hero .shape,.hero-copy{position:static;display:block;width:auto;max-width:100%;font-size:inherit;line-height:inherit;white-space:normal}
-.hero .ideas{max-width:3.6em}
-.hero .vertical-label{writing-mode:horizontal-tb;transform:none;left:5%;top:18px;font-size:11px}
+/* The opening poster places the crane between the two lines of type. */
+.hero{height:auto;min-height:0;padding:0}
+.hero-stage{height:calc(100svh - 96px);min-height:max(610px,min(49vw,800px));max-width:1600px;margin:auto;position:relative}
+.hero h1{font-size:min(22.4vw,358px);line-height:1.04;letter-spacing:-.025em}
+.hero .ideas,.hero .shape{position:absolute;width:auto;font-size:inherit;white-space:nowrap}
+.hero .ideas{left:9%;top:0;z-index:1}
+.hero .shape{left:auto;right:6%;bottom:4%;line-height:1;z-index:5}
+.hero .hero-copy{position:absolute;left:5%;bottom:7%;max-width:32%;z-index:6}
+.hero .vertical-label{display:block;left:2%;top:12px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.hero .scroll-cue{right:5%;left:auto;bottom:10px}
 .challenge,.schedule,.faq,.closing{padding-block:var(--crossing)}
 .challenge,.faq{padding-inline:6% 53%}
 .schedule,.closing,footer{padding-inline:53% 6%}
 .closing{padding-bottom:90px;min-height:calc(55vh + var(--crossing))}
 .intro-art{display:block;min-height:0;margin-bottom:22px}
 @media(max-width:760px){
- .hero-stage{height:calc(100svh - 76px);min-height:520px;padding:40px 4% 60px 53%;gap:26px}
- .hero h1{font-size:15vw}
- .hero .hero-copy{max-width:100%}
- .hero .hero-copy p{font-size:clamp(15px,4.3vw,19px)}
- .hero-copy .button,.closing .button{max-width:100%;padding:12px 8px;gap:4px}
- .hero .scroll-cue{left:53%}
+ .hero-stage{height:calc(100svh - 76px);min-height:620px;max-height:900px}
+ .hero h1{font-size:23vw}
+ .hero .ideas{top:3%;left:6%}
+ .hero .shape{top:auto;font-size:min(34vw,19svh);bottom:max(184px,34%);right:6%}
+ .hero .hero-copy{bottom:7%;left:6%;max-width:85%}
+ .hero .hero-copy p{font-size:clamp(15px,4.15vw,19px);margin-bottom:15px}
+ .hero .vertical-label{font-size:8px;top:22%;left:3%}
+ .hero .scroll-cue{bottom:10px;font-size:8px}
+ .closing .button{max-width:100%;padding:12px 8px;gap:4px}
  .intro-grid{padding:30px 0}
  .manifesto h2,.intro-grid h3,.schedule-heading h2,.principles h4,.schedule-row h3{font-size:min(6.8vw,36px)}
  .closing h2,.faq h2{font-size:9vw}
@@ -136,5 +143,22 @@ footer{padding-left:52%;flex-wrap:wrap}footer .text-link{width:100%}
 }
 .journey-center{perspective:1450px}
 @media(prefers-reduced-motion:reduce){
- .crane-journey{position:absolute;left:25%;top:50svh}
+ .crane-journey{position:absolute;left:53%;top:47svh;width:min(90vw,125svh)}
+}
+
+.challenge{padding-top:28px}
+.manifesto{width:88vw;position:relative;z-index:5;perspective:none}
+.manifesto h2{font-size:6.55vw;line-height:1.18;text-align:center;white-space:nowrap}
+.schedule-heading h2{position:relative;z-index:5;width:68vw;margin-left:-27vw;text-align:right;font-size:7.3vw}
+.faq h2{width:74vw;font-size:10vw;line-height:1.04}
+@media(max-width:760px){
+ .manifesto{width:90vw}
+ .manifesto h2{font-size:6.7vw}
+ .schedule-heading h2{width:82vw;margin-left:-40vw;font-size:9.7vw}
+ .faq h2{width:87vw;font-size:12vw}
+}
+
+@media(min-width:761px) and (max-width:1050px){
+ .hero .hero-copy p{font-size:1.95vw}
+ .hero .hero-copy .button{font-size:13px;padding:14px 16px}
 }

@@ -14,7 +14,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Use one articulated vector origami bird, not a raster image or a Three.js model.
 - The bird must remain large throughout the scroll journey, including transitions; never shrink it into a tiny icon.
 - Use smooth scroll-linked travel, restrained perspective, and natural connected wing movement.
-- Reserve real layout space for the bird so it never overlaps readable text or controls. Check desktop and mobile.
+- Restore the first poster hero with the bird in front of IDEAS TAKE and behind SHAPE. Allow occasional overlaps with large display headings during flight. Keep body copy and controls clear on desktop and mobile.
 - Alternate the copy between sides and glide the large bird through the center at section changes. Keep the path reversible with scrolling.
 - Keep sections close together. Spread each turn over a long scroll distance and keep the bird moving between turns.
 - Follow a smooth S-shaped path. The bird should face its travel direction, bank into turns and show depth through moving wing folds, rotation and light.

@@ -11,11 +11,12 @@ export function CraneScene(){
  const mount=useRef(null);
  useLayoutEffect(()=>{
   const host=mount.current;
+  const rig=host.querySelector('.journey-rig');
   const bird=articulate(host.querySelector('svg'));
   const sections=[...document.querySelectorAll('main > section')];
   const media=gsap.matchMedia();
   media.add('(prefers-reduced-motion: no-preference)',()=>{
-   let width,height,end,turns;
+   let width,height,end,turns,opening;
    const facing={sign:1};
    let last=scrollY,reverse;
    function measure(){
@@ -23,6 +24,11 @@ export function CraneScene(){
     height=innerHeight;
     end=ScrollTrigger.maxScroll(window);
     const lines=sections.slice(1).map(el=>el.getBoundingClientRect().top+scrollY-height/2);
+    const stage=host.parentNode.querySelector('.hero-stage').getBoundingClientRect();
+    opening={
+     y:stage.top+scrollY+stage.height*(width<=760 ? .404 : .45),
+     scale:Math.min(width*(width<=760?1.01:.93),stage.height*1.52,1530)/host.offsetWidth
+    };
     const room=height/2-host.offsetWidth*.33-10;
     turns=lines.map((line,i)=>({
      line,r:Math.max(1,Math.min(room,height*.21,(line-(lines[i-1]??0))*.45,((lines[i+1]??end)-line)*.48))
@@ -57,9 +63,20 @@ export function CraneScene(){
       break;
      }
     }
-    const look=heading*facing.sign;
+    // Exit the poster through the right side, above the registration copy.
+    const exit=turns[0].line+turns[0].r;
+    const intro=1-smooth(clamp(s/(width<=760 ? exit*.64 : exit)));
+    if(s<exit){
+     const clearance=width<=760 ? .055*Math.sin(Math.PI*clamp(s/exit)) : 0;
+     x=.707+clearance-(width<=760 ? .192 : .155)*intro;
+     y=(opening.y-height/2)*intro-turns[0].r*(1-intro);
+     heading=1;
+     bank=(width<=760 ? 1.5 : 2.2)*intro;
+    }
+    const look=heading*(intro+(1-intro)*facing.sign);
     const beat=s/104;
     gsap.set(host,{x:width*x,y:height/2+y});
+    gsap.set(rig,{scale:1+(opening.scale-1)*intro});
     bird.draw(look,beat,bank);
    }
    function update(){

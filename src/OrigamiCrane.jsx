@@ -93,7 +93,15 @@ export function articulate(svg){
 
 export function OrigamiCrane(){
  return <svg className="vector-crane" viewBox="0 0 1600 1000" role="img" aria-label="Red folded-paper crane">
-  <g strokeWidth="1.6" strokeLinejoin="round">
+  <defs>
+   <filter id="fold-grain" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+    <feImage href="/images/paper.png" preserveAspectRatio="xMidYMid slice" result="sheet"/>
+    <feColorMatrix in="sheet" type="matrix" values="2 0 0 0 -1.04  0 2 0 0 -.92  0 0 2 0 -.8  0 0 0 1 0" result="grain"/>
+    <feComposite in="grain" in2="SourceGraphic" operator="in" result="texture"/>
+    <feBlend in="SourceGraphic" in2="texture" mode="multiply"/>
+   </filter>
+  </defs>
+  <g filter="url(#fold-grain)" strokeWidth="1.6" strokeLinejoin="round">
    {project(1,0,0).map(({coords,color},i)=><polygon key={i} points={coords} fill={color} stroke={color}/>)}
   </g>
  </svg>;
