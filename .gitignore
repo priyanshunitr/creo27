@@ -1,4 +1,5 @@
 node_modules/
+.vercel/
 dist/
 qa/
 .DS_Store

@@ -18,3 +18,4 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Alternate the copy between sides and glide the large bird through the center at section changes. Keep the path reversible with scrolling.
 - Keep sections close together. Spread each turn over a long scroll distance and keep the bird moving between turns.
 - Follow a smooth S-shaped path. The bird should face its travel direction, bank into turns and show depth through moving wing folds, rotation and light.
+- Preserve rigid paper facets throughout rotations. Hinge the wings around fixed creases and project the same geometry at every angle.
